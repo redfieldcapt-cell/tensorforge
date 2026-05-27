@@ -1,0 +1,14 @@
+gpu:
+  device_id: 0
+  memory_fraction: 0.9
+model:
+  default_dtype: float16
+  max_batch_size: 32
+  max_seq_length: 4096
+  cache_dir: ~/.cache/tensorforge
+server:
+  host: 0.0.0.0
+  port: 8000
+monitoring:
+  metrics_port: 9090
+  log_level: INFO
