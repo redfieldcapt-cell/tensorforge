@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  tensorforge:
+    build: .
+    ports:
+      - "8000:8000"
+      - "9090:9090"
+    volumes:
+      - model-cache:/root/.cache/tensorforge
+      - ./configs:/app/configs
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+    group_add:
+      - video
+    environment:
+      - HSA_OVERRIDE_GFX_VERSION=10.3.0
+    command: >
+      serve --model meta-llama/Llama-3-8B
+            --port 8000 --dtype float16
+
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./configs/prometheus.yml:/etc/prometheus/prometheus.yml
+
+volumes:
+  model-cache:
